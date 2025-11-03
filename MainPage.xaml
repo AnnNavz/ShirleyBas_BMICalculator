@@ -1,0 +1,225 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShirleyBas_BMICalculator.MainPage">
+    <ContentPage.Resources>
+        <Style x:Key="BaseButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="25" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="TextColor" Value="#52545C" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="FontFamily" Value="poppins" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <Style x:Key="OrangeButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+            <Setter Property="BackgroundColor" Value="#ED879C" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="poppins" />
+        </Style>
+
+        <Style x:Key="YellowButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+            <Setter Property="BackgroundColor" Value="#FFC457" />
+            <Setter Property="TextColor" Value="#B06A28" />
+            <Setter Property="FontFamily" Value="poppins" />
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border BackgroundColor="Pink"  
+                WidthRequest="380"  
+                VerticalOptions="Start"  
+                Margin="0,0,0,10"
+                Padding="20"
+                Stroke="#ed879c"
+                StrokeThickness="2">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Text="BMI Calculator"
+                        FontSize="22"
+                        FontFamily="poppins"
+                        FontAttributes="Bold"
+                        TextColor="#ED879C"
+                        HorizontalOptions="Center"
+                        Margin="0,0,0,30"/>
+
+                <Border Grid.Row="1" WidthRequest="330" HeightRequest="50" BackgroundColor="#ED879C"  Padding="0" Margin="0,0,0,10" Stroke="#FFE5E9" StrokeThickness="2">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SetActiveInputCommand}" CommandParameter="Weight"/>
+                    </Border.GestureRecognizers>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+
+                        <Label Text="Your weight"  
+                                FontSize="14"
+                                FontFamily="poppins"
+                                TextColor="White"
+                                VerticalOptions="Center"  
+                                Margin="0,0,40,0"/>
+                        <Border Background="White"
+                                HeightRequest="30"
+                                WidthRequest="80"
+                                Stroke="White"
+                                StrokeThickness="2"
+                                VerticalOptions="Center">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <Label Text="{Binding WeightInput}"  
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    FontSize="18"
+                                    FontFamily="poppins"
+                                    FontAttributes="Bold"
+                                    TextColor="#52545C"
+                                    Margin="5,0"/>
+
+                        </Border>
+
+                        <Label Text="kg"  
+                                FontSize="14"
+                                FontFamily="poppins"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Grid.Row="2" WidthRequest="330" HeightRequest="50" BackgroundColor="#ED879C"  Padding="0" Margin="0,0,0,30" Stroke="#FFE5E9" StrokeThickness="2">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SetActiveInputCommand}" CommandParameter="Height"/>
+                    </Border.GestureRecognizers>
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+
+                        <Label Text="Your height"  
+                                FontSize="14"
+                                FontFamily="poppins"
+                                TextColor="White"
+                                VerticalOptions="Center"  
+                                Margin="0,0,45,0"/>
+                        <Border Background="White"
+                                HeightRequest="30"
+                                WidthRequest="80"
+                                Stroke="White"
+                                StrokeThickness="2"
+                                VerticalOptions="Center">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <Label Text="{Binding HeightInput}"  
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    FontSize="18"
+                                    FontFamily="poppins"
+                                    FontAttributes="Bold"
+                                    TextColor="#52545C"
+                                    Margin="5,0"/>
+
+                        </Border>
+
+                        <Label Text="cm"  
+                                FontSize="14"
+                                FontFamily="poppins"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+
+                <Border Grid.Row="3" WidthRequest="330" HeightRequest="50" BackgroundColor="White"  Padding="0" Margin="0,0,0,10" Stroke="#ed879c" StrokeThickness="2">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+
+
+                    <Label Text="{Binding BmiResultText}"
+                           FontSize="18"
+                           FontFamily="poppins"
+                           FontAttributes="Bold"
+                           TextColor="{Binding BmiResultColor}"
+                           HorizontalOptions="Center"
+                           Margin="0,10,0,0"/>
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <Frame Grid.Row="1"
+                BackgroundColor="#52545C"
+                WidthRequest="380"
+                VerticalOptions="FillAndExpand"
+                HasShadow="True"
+                CornerRadius="20"
+                Margin="0,0,0,20">
+
+
+            <Grid RowSpacing="1" ColumnSpacing="1" Padding="0,10,0,10">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*" />
+                    <RowDefinition Height="1*" />
+                    <RowDefinition Height="1*" />
+                    <RowDefinition Height="1*" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Text="7" Grid.Row="0" Grid.Column="0" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="7" />
+                <Button Text="8" Grid.Row="0" Grid.Column="1" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="8" />
+                <Button Text="9" Grid.Row="0" Grid.Column="2" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="9" />
+                <Button Text="AC" Grid.Row="0" Grid.Column="3" Style="{StaticResource OrangeButtonStyle}" Command="{Binding ClearCommand}" />
+
+                <Button Text="4" Grid.Row="1" Grid.Column="0" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="4" />
+                <Button Text="5" Grid.Row="1" Grid.Column="1" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="5" />
+                <Button Text="6" Grid.Row="1" Grid.Column="2" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="6" />
+                <Button Text="⌫" Grid.Row="1" Grid.Column="3" Style="{StaticResource OrangeButtonStyle}" Command="{Binding BackspaceCommand}" />
+
+                <Button Text="1" Grid.Row="2" Grid.Column="0" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="1" />
+                <Button Text="2" Grid.Row="2" Grid.Column="1" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="2" />
+                <Button Text="3" Grid.Row="2" Grid.Column="2" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="3" />
+                <Button Text="." Grid.Row="2" Grid.Column="3" Style="{StaticResource OrangeButtonStyle}" Command="{Binding DecimalCommand}" CommandParameter="." />
+
+                <Button Text="0" Grid.Row="3" Grid.Column="1" Style="{StaticResource BaseButtonStyle}" Command="{Binding NumberCommand}" CommandParameter="0" />
+
+                <Button Text="Calculate" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2"  Style="{StaticResource YellowButtonStyle}" Command="{Binding CalculateCommand}" />
+
+            </Grid>
+
+        </Frame>
+
+    </Grid>
+
+</ContentPage>
