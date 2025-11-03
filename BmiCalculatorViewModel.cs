@@ -146,7 +146,7 @@ namespace ShirleyBas_BMICalculator
 			if (bmi < 18.5) return Colors.DeepSkyBlue;     
 			if (bmi < 25) return Colors.ForestGreen;      
 			if (bmi < 30) return Colors.Orange;    
-			return Colors.IndianRed;                 
+			return Colors.Red;                 
 		}
 
 		public event PropertyChangedEventHandler PropertyChanged;
